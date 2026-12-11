@@ -906,6 +906,55 @@ body,#tx,.choice,.btn,.appbar,.pill,#clue,#chap,.tbtn,.app,.memo-pop,.memolist,.
   .cert h2{font-size:28px}
 }
 
+/* ============ 엔딩 카드: 액자 속 그림 + 결말 앨범 ============ */
+.win.endwin .wbox{width:min(980px,100%);background:var(--win)}
+.end2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;padding:0!important;background:var(--win)!important;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px)!important;background-size:4px 4px!important;color:#fff}
+.ec-frame{position:relative;margin:22px;box-shadow:0 0 0 2px var(--fr1),0 0 0 5px var(--fr2),0 0 0 8px var(--fr3),0 0 0 10px var(--fr1)}
+.ec-art{position:relative;overflow:hidden;aspect-ratio:4/5;background:#000 center/cover no-repeat}
+.ec-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,10,28,.55))}
+.ec-s{position:absolute;bottom:-4%;height:88%;width:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.45))}
+.ec-s.n1{left:50%;transform:translateX(-50%);height:92%}
+.ec-s.n2.s1{left:-6%}.ec-s.n2.s2{right:-4%;height:70%}
+.ec-s.n3.s1{left:18%;height:92%;z-index:2}.ec-s.n3.s2{right:-6%;height:66%;z-index:3}.ec-s.n3.s3{left:-14%;height:78%;z-index:1}
+.end2.bad .ec-art{filter:sepia(.55) saturate(.7) brightness(.85)}
+.end2.bad .ec-art::before{content:"";position:absolute;inset:0;z-index:4;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.6))}
+.ec-rib{position:absolute;left:50%;bottom:-18px;z-index:5;transform:translateX(-50%);margin:0;padding:7px 22px;white-space:nowrap;background:var(--ruby);color:#fff;font:700 16px/1.3 var(--px);text-shadow:2px 2px 0 #6a1020;box-shadow:0 0 0 2px var(--fr1),0 0 0 4px var(--fr2),0 0 0 6px var(--fr1)}
+.end2.bad .ec-rib{background:#4b3f6b;text-shadow:2px 2px 0 #1d1b4a}
+.ec-body{display:grid;align-content:center;gap:14px;padding:30px 30px 30px 10px}
+.end2 h2{margin:0;font:700 clamp(28px,3.6vw,40px)/1.3 var(--px)!important;color:#fff!important;text-shadow:3px 3px 0 var(--ruby),6px 6px 0 #0d0b2a}
+.end2.bad h2{text-shadow:3px 3px 0 #6b5aa8,6px 6px 0 #0d0b2a}
+.ec-q{margin:0;padding:12px 16px;background:var(--cream);color:#22183a;font:600 16.5px/1.7 var(--read);box-shadow:0 0 0 2px var(--fr1),0 0 0 4px var(--fr2),0 0 0 6px var(--fr1)}
+.ec-re{margin:0;color:#c9b8ff;font:700 15px/1.5 var(--px);animation:blink 1.4s steps(2) 3}
+.ec-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ec-th{display:grid;gap:5px;text-align:center}
+.ec-th span{font:700 11.5px/1.35 var(--px);color:#e9e4ff}
+.ec-th small{font:400 11px/1.3 var(--read);color:#a9a3d6}
+.ec-mini{position:relative;overflow:hidden;aspect-ratio:1;background:#0b0a1c center/cover;box-shadow:0 0 0 2px var(--fr1),0 0 0 4px var(--fr3)}
+.ec-th.now .ec-mini{box-shadow:0 0 0 2px var(--fr1),0 0 0 4px var(--fr2),0 0 0 6px var(--ruby)}
+.ec-th.lock .ec-mini{display:grid;place-items:center;background:#14122f;color:#4c4790;font:700 30px var(--px)}
+.ec-th.lock span{color:#6c67a8}
+.ec-mini .ec-art{position:absolute;inset:0;aspect-ratio:auto}
+.ec-n{margin:0;color:#d9d6ff;font:400 14px/1.5 var(--read)!important}
+.ec-n b{color:var(--fr2)}
+.end2 .btn.ink{justify-self:start}
+.album{grid-template-columns:1fr;gap:20px;padding:28px!important;justify-items:center}
+.album .ec-rib.solo{position:static;transform:none}
+.album .ec-gal.big{width:100%;gap:18px}
+.album .ec-th span{font-size:14px}
+.album .btn.ink{justify-self:center}
+@media (max-width:760px){
+  .end2{grid-template-columns:1fr}
+  .ec-frame{margin:18px 18px 6px}
+  .ec-art{aspect-ratio:16/11}
+  .ec-s.n1{height:105%}
+  .ec-body{padding:20px 18px 20px;gap:12px}
+  .ec-q{font-size:15px}
+  .ec-gal{gap:8px}
+  .ec-th span{font-size:10.5px}
+  .album .ec-gal.big{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.ec-re{animation:none}}
+
 </style>
 </head>
 <body>
@@ -2154,9 +2203,27 @@ async function newGame(from = 0) {
   ST = freshState(); ST.gender = card.g; ST.name = card.name; ST.sid = card.sid;
   play(from);
 }
+const END_ART = {
+  true:     { bg: 'ordered',  spr: [['me', 'wow'], ['pr', 'happy'], ['gr', 'smile']], q: '300년 된 도서관에, 새 사서가 생겼다.' },
+  leak:     { bg: 'night',    spr: [['kn', 'base']], q: '“책 한 권 읽은 게 죄가 될 줄은 몰랐지.”' },
+  favor:    { bg: 'desk',     spr: [['du', 'red'], ['pr', 'happy']], q: '먼지떨이를 다시 들었다. 1년이라… 뭐, 장부부터 똑바로 보자.' },
+  ballroom: { bg: 'ballroom', spr: [['pr', 'base']], q: '“…그럼 이제 용 책은 어디서 찾아?”' }
+};
+function endArt(id, big) {
+  const A = END_ART[id];
+  return `<div class="ec-art e-${id}" style="background-image:url(${IMG}${BG[A.bg]}.webp)">${A.spr.map(([k, x], i) => `<img class="ec-s s${i + 1} n${A.spr.length}" src="${sprSrc(k, x)}" alt="">`).join('')}${big ? '' : ''}</div>`;
+}
 async function endScreen(id) {
-  const e = ENDS.find(x => x.id === id), n = Object.keys(ENDINGS).length;
-  await winOpen(`<div class="endcard"><p class="ec-k">결말 ${ENDS.indexOf(e) + 1}${e.sub ? `, ${e.sub}` : ''}</p><h2>${esc(e.name)}</h2>${stampCard(id)}<p class="ec-n">모은 결말 ${n} / ${ENDS.length}${n < ENDS.length ? '. 다른 선택을 하면 다른 결말이 기다려요.' : '. 모든 결말을 모았어요!'}</p><button type="button" class="btn ink" data-close="cert">확인서 보기</button></div>`, { cls: 'mid end', sound: 'stamp' });
+  const e = ENDS.find(x => x.id === id), n = Object.keys(ENDINGS).length, no = ENDS.indexOf(e) + 1;
+  const bad = id === 'leak' || id === 'ballroom';
+  sfx(bad ? 'magic' : 'fanfare');
+  await winOpen(`<div class="endcard end2 ${bad ? 'bad' : ''}">
+<div class="ec-frame">${endArt(id, true)}<p class="ec-rib">ENDING ${no}${e.sub ? ` · ${esc(e.sub)}` : ''}</p></div>
+<div class="ec-body"><h2>${esc(e.name)}</h2><p class="ec-q">${esc(END_ART[id].q)}</p>
+${bad ? '<p class="ec-re">…회귀했다. 이번엔 다르게 할 수 있을까?</p>' : ''}
+<div class="ec-gal">${ENDS.map((x, i) => ENDINGS[x.id] ? `<div class="ec-th${x.id === id ? ' now' : ''}"><div class="ec-mini" style="background-image:url(${IMG}${BG[END_ART[x.id].bg]}.webp)"></div><span>${i + 1}. ${esc(x.name)}</span></div>` : `<div class="ec-th lock"><div class="ec-mini">?</div><span>${i + 1}. ???</span></div>`).join('')}</div>
+<p class="ec-n">모은 결말 <b>${n} / ${ENDS.length}</b>${n < ENDS.length ? ' · 다른 선택을 하면 다른 결말이 기다려요.' : ' · 모든 결말을 모았어요!'}</p>
+<button type="button" class="btn ink" data-close="cert">확인서 보기</button></div></div>`, { cls: 'wide endwin', sound: 'none' });
   await certScreen(id);
 }
 function resultText(id) {
@@ -2180,7 +2247,10 @@ async function certScreen(id) {
   });
   if (v === 'again') { toTitle(); newGame(0); } else toTitle();
 }
-function cardsWin() { return winOpen(`<div class="endcard">${stampCard('')}<p class="ec-n">모은 결말 ${Object.keys(ENDINGS).length} / ${ENDS.length}</p><button type="button" class="btn ink" data-close>닫기</button></div>`, { cls: 'mid end', sound: 'page' }); }
+function cardsWin() {
+  const n = Object.keys(ENDINGS).length;
+  return winOpen(`<div class="endcard end2 album"><p class="ec-rib solo">결말 앨범 ${n} / ${ENDS.length}</p><div class="ec-gal big">${ENDS.map((x, i) => ENDINGS[x.id] ? `<div class="ec-th"><div class="ec-mini">${endArt(x.id)}</div><span>${i + 1}. ${esc(x.name)}</span><small>${esc(x.sub || '')} · ${esc(ENDINGS[x.id])}</small></div>` : `<div class="ec-th lock"><div class="ec-mini">?</div><span>${i + 1}. ???</span><small>아직 못 본 결말</small></div>`).join('')}</div><button type="button" class="btn ink" data-close>닫기</button></div>`, { cls: 'wide endwin', sound: 'open' });
+}
 function memoWin() {
   $('#memobtn').classList.remove('new');
   const got = ST.memos.slice().sort((a, b) => a - b);
